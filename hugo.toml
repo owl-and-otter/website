@@ -1,4 +1,4 @@
-# Must match static/CNAME.
+# Used for local builds; the deploy workflow overrides it with the URL from the Pages settings.
 baseURL = "https://owl-and-otter.de/"
 locale = "en-US"
 defaultContentLanguage = "en"

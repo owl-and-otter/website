@@ -25,7 +25,9 @@ an imprint and a privacy policy.
 - `layouts/`: templates using Hugo's current template system (`baseof.html`, `home.html`,
   `page.html`). Do not reintroduce `layouts/_default/`.
 - `assets/css/main.css`: the single stylesheet, minified and fingerprinted at build time.
-- `static/`: served as-is. `static/CNAME` must match `baseURL` in `hugo.toml`.
+- `static/`: served as-is. Do not add a `CNAME` file: with Actions-based deployment GitHub ignores
+  it. The custom domain lives in the Pages settings, managed in the separate infrastructure
+  repository.
 - `public/` is build output and is git-ignored.
 
 ## Conventions

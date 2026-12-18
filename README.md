@@ -18,19 +18,20 @@ To upgrade Hugo: `devbox add hugo@<version>`, then commit `devbox.json` and `dev
 - `content/`: page content as Markdown (`_index.md` is the home page)
 - `layouts/`: templates (`baseof.html`, `home.html`, `page.html`)
 - `assets/css/main.css`: stylesheet
-- `static/`: copied to the site as-is (`CNAME`, favicon)
+- `static/`: copied to the site as-is (favicon)
 
 ## Deployment
 
 Every push to `main` builds and publishes the site via `.github/workflows/deploy.yml`.
-One-time setup in the repository settings: **Settings → Pages → Source: GitHub Actions**.
+The workflow sets the base URL from the GitHub Pages configuration at build time.
 
 ## Domain
 
-The domain appears in two places, which must match:
+The custom domain is configured in the GitHub Pages settings of this repository, which are
+managed in the separate infrastructure repository. A `CNAME` file is not needed: GitHub ignores
+it when Pages is deployed with GitHub Actions.
 
-- `static/CNAME`
-- `baseURL` in `hugo.toml`
+`baseURL` in `hugo.toml` should match the domain; it is used for local builds.
 
 ## Open items
 
