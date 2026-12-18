@@ -1,0 +1,47 @@
+{
+  "lockfile_version": "1",
+  "packages": {
+    "github:NixOS/nixpkgs/nixpkgs-unstable": {
+      "last_modified": "2026-11-22T18:15:35Z",
+      "resolved": "github:NixOS/nixpkgs/619c39f6eac5d1ed6b8f073a9414baf7034b2356?lastModified=1795371335"
+    },
+    "hugo@0.172.3": {
+      "last_modified": "2026-12-17T07:46:21Z",
+      "resolved": "github:NixOS/nixpkgs/1e69be93f90631933f1b6cb823bc985c152d2575#hugo",
+      "source": "devbox-search",
+      "version": "0.172.3",
+      "systems": {
+        "aarch64-darwin": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/gry258j7305apl0mv1pd0b6rbhxgq5af-hugo-0.172.3",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/gry258j7305apl0mv1pd0b6rbhxgq5af-hugo-0.172.3"
+        },
+        "aarch64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/0zy8gz1y074281gws610hq1v6n3ffasd-hugo-0.172.3",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/0zy8gz1y074281gws610hq1v6n3ffasd-hugo-0.172.3"
+        },
+        "x86_64-linux": {
+          "outputs": [
+            {
+              "name": "out",
+              "path": "/nix/store/y3d9ny623pmz8x58h4c6i2p0nlxcss6b-hugo-0.172.3",
+              "default": true
+            }
+          ],
+          "store_path": "/nix/store/y3d9ny623pmz8x58h4c6i2p0nlxcss6b-hugo-0.172.3"
+        }
+      }
+    }
+  }
+}

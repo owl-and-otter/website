@@ -1,0 +1,10 @@
+{
+  "$schema": "https://raw.githubusercontent.com/jetify-com/devbox/0.23.0/.schema/devbox.schema.json",
+  "packages": ["hugo@0.172.3"],
+  "shell": {
+    "scripts": {
+      "dev":   "hugo server --buildDrafts",
+      "build": "hugo --gc --minify"
+    }
+  }
+}

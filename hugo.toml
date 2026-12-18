@@ -1,0 +1,15 @@
+# Muss mit static/CNAME übereinstimmen.
+baseURL = "https://owl-and-otter.de/"
+locale = "de-DE"
+defaultContentLanguage = "de"
+title = "Owl & Otter Consulting GmbH"
+
+disableKinds = ["taxonomy", "term", "RSS", "section"]
+
+[params]
+  description = "Owl & Otter Consulting GmbH – ab dem 1. Januar 2027 für Sie da."
+  # TODO: Echte Kontaktadresse eintragen.
+  email = "kontakt@example.com"
+
+[markup.goldmark.renderer]
+  unsafe = true

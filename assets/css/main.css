@@ -1,0 +1,87 @@
+:root {
+  --bg: #f4efe6;
+  --fg: #1f2a2b;
+  --muted: #5b6667;
+  --accent: #1f3a3d;
+  --line: #d9d1c3;
+  --max: 42rem;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #141b1c;
+    --fg: #ece6da;
+    --muted: #9aa5a6;
+    --accent: #9fc7c4;
+    --line: #2c3637;
+  }
+}
+
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+
+body {
+  background: var(--bg);
+  color: var(--fg);
+  line-height: 1.6;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--max);
+  margin: 0 auto;
+  padding: 4rem 1.5rem;
+}
+
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-weight: normal;
+  line-height: 1.2;
+  color: var(--accent);
+}
+
+a { color: var(--accent); }
+
+footer {
+  border-top: 1px solid var(--line);
+  padding: 1.5rem;
+  text-align: center;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+footer nav a { margin: 0 0.75rem; }
+
+.placeholder {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
+  padding: 0 0.25em;
+  border-radius: 3px;
+}
+
+/* Startseite */
+.hero {
+  min-height: 60vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero .eyebrow {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin: 0;
+}
+.hero h1 {
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  margin: 0.5rem 0 1rem;
+}
+.hero .lead {
+  font-size: 1.2rem;
+  margin-top: 0;
+}
