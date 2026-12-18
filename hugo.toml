@@ -1,15 +1,48 @@
 # Used for local builds; the deploy workflow overrides it with the URL from the Pages settings.
 baseURL = "https://owl-and-otter.de/"
-locale = "en-US"
-defaultContentLanguage = "en"
 title = "Owl & Otter Consulting GmbH"
+
+# German is served at /, English at /en/.
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = false
 
 disableKinds = ["taxonomy", "term", "RSS", "section"]
 
 [params]
-  description = "Owl & Otter Consulting GmbH – launching January 1, 2027."
-  # TODO: Replace with the real contact address.
-  email = "contact@example.com"
+  email = "info@owl-and-otter.de"
+
+[languages.de]
+  locale = "de-DE"
+  label = "Deutsch"
+  weight = 1
+  [languages.de.params]
+    description = "Owl & Otter Consulting GmbH – ab dem 1. Januar 2027 für Sie da."
+
+[languages.en]
+  locale = "en-US"
+  label = "English"
+  weight = 2
+  [languages.en.params]
+    description = "Owl & Otter Consulting GmbH – launching January 1, 2027."
+
+# Footer links per language; pageRef is the content path without language suffix.
+[[languages.de.menus.footer]]
+  name = "Impressum"
+  pageRef = "/impressum"
+  weight = 1
+[[languages.de.menus.footer]]
+  name = "Datenschutz"
+  pageRef = "/datenschutz"
+  weight = 2
+
+[[languages.en.menus.footer]]
+  name = "Imprint"
+  pageRef = "/imprint"
+  weight = 1
+[[languages.en.menus.footer]]
+  name = "Privacy"
+  pageRef = "/privacy"
+  weight = 2
 
 [markup.goldmark.renderer]
   unsafe = true

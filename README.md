@@ -15,7 +15,9 @@ To upgrade Hugo: `devbox add hugo@<version>`, then commit `devbox.json` and `dev
 
 ## Structure
 
-- `content/`: page content as Markdown (`_index.md` is the home page)
+- `content/`: page content as Markdown, one file per language (`*.de.md` served at `/`,
+  `*.en.md` at `/en/`; `_index` is the home page)
+- `i18n/`: UI strings per language
 - `layouts/`: templates (`baseof.html`, `home.html`, `page.html`)
 - `assets/css/main.css`: stylesheet
 - `static/`: copied to the site as-is (favicon)
@@ -35,5 +37,5 @@ it when Pages is deployed with GitHub Actions.
 
 ## Open items
 
-- Replace the highlighted placeholders in the imprint and privacy policy, and the contact email in `hugo.toml`
+- After registration: remove "i. G." and add the HRB number in the imprint and privacy policy (both languages); add the VAT ID once issued
 - Have the privacy policy reviewed by a legal professional

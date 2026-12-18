@@ -6,7 +6,7 @@ Guidance for coding agents working in this repository.
 
 Website of Owl & Otter Consulting GmbH, a static Hugo site deployed to GitHub Pages at
 <https://owl-and-otter.de>. It currently consists of a launch announcement (January 1, 2027),
-an imprint and a privacy policy.
+an imprint and a privacy policy, in German (default, served at `/`) and English (at `/en/`).
 
 ## Tooling
 
@@ -21,7 +21,12 @@ an imprint and a privacy policy.
 
 ## Layout
 
-- `content/`: Markdown pages. `_index.md` is the home page; every other file becomes `/<name>/`.
+- `content/`: Markdown pages, one file per language with a language suffix (`_index.de.md`,
+  `_index.en.md`, ...). `_index` is the home page; every other file becomes `/<name>/` (German)
+  or `/en/<name>/` (English). Translations with different file names (`impressum.de.md` /
+  `imprint.en.md`) are linked by the same `translationKey` in their front matter.
+- `i18n/`: UI strings per language (`de.toml`, `en.toml`).
+- Footer links are menus per language in `hugo.toml` (`languages.<lang>.menus.footer`).
 - `layouts/`: templates using Hugo's current template system (`baseof.html`, `home.html`,
   `page.html`). Do not reintroduce `layouts/_default/`.
 - `assets/css/main.css`: the single stylesheet, minified and fingerprinted at build time.
@@ -32,10 +37,12 @@ an imprint and a privacy policy.
 
 ## Conventions
 
-- Everything is in English: site content, code comments, README, commit messages.
+- Site content exists in German and English; every page needs both versions, kept in sync.
+  Everything else is in English: code comments, README, commit messages.
 - Keep the site free of cookies, tracking, analytics and third-party resources (fonts, CDNs,
   embeds). The privacy policy states this; any change here requires updating it.
-- Legal pages (`content/imprint.md`, `content/privacy.md`) contain placeholders marked with
+- Legal pages (`impressum.de.md` / `imprint.en.md`, `datenschutz.de.md` / `privacy.en.md`)
+  contain placeholders marked with
   `<span class="placeholder">`. Never invent company details (address, register number, VAT ID,
   names, email addresses); leave the placeholder and say what is missing.
 - Do not record DNS or domain registrar configuration in this repository.

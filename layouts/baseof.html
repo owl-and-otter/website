@@ -1,12 +1,15 @@
 <!doctype html>
-<html lang="{{ site.Language.Locale }}">
+<html lang="{{ .Language.Locale }}">
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} – {{ site.Title }}{{ end }}</title>
     <meta name="description" content="{{ .Description | default site.Params.description }}">
     {{ with .Params.noindex }}<meta name="robots" content="noindex">{{ end }}
-    <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | relURL }}">
+    {{ range .AllTranslations }}
+      <link rel="alternate" hreflang="{{ .Language.Locale }}" href="{{ .Permalink }}">
+    {{ end }}
+    <link rel="icon" type="image/svg+xml" href="{{ "favicon.svg" | absURL }}">
     {{ with resources.Get "css/main.css" | minify | fingerprint }}
       <link rel="stylesheet" href="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}">
     {{ end }}
@@ -17,9 +20,13 @@
     </main>
     <footer>
       <nav>
-        <a href="{{ "/" | relURL }}">Home</a>
-        <a href="{{ "/imprint/" | relURL }}">Imprint</a>
-        <a href="{{ "/privacy/" | relURL }}">Privacy</a>
+        <a href="{{ site.Home.RelPermalink }}">{{ i18n "home" }}</a>
+        {{ range site.Menus.footer }}
+          <a href="{{ .URL }}">{{ .Name }}</a>
+        {{ end }}
+        {{ range .Translations }}
+          <a href="{{ .RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Locale }}">{{ .Language.Label }}</a>
+        {{ end }}
       </nav>
       <p>© {{ now.Year }} {{ site.Title }}</p>
     </footer>

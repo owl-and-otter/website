@@ -70,6 +70,16 @@ footer nav a { margin: 0 0.75rem; }
   flex-direction: column;
   justify-content: center;
 }
+.hero .mark {
+  font-size: clamp(2.5rem, 8vw, 4rem);
+  line-height: 1;
+  margin: 0 0 1.5rem;
+}
+.hero .mark .amp {
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--accent);
+  margin: 0 0.15em;
+}
 .hero .eyebrow {
   text-transform: uppercase;
   letter-spacing: 0.12em;

@@ -1,12 +1,14 @@
 ---
+translationKey: privacy
 title: Privacy Policy
 noindex: true
 ---
-<!-- TODO: Have this text reviewed by a legal professional and replace the placeholders. -->
+<!-- TODO: Have this text reviewed by a legal professional. -->
 
 ## Controller
 
-Owl & Otter Consulting GmbH, <span class="placeholder">address</span>, email: <span class="placeholder">contact@example.com</span>
+Owl & Otter Consulting GmbH i. G., Heilsauring 13, 23858 Reinfeld, Germany  
+Email: <info@owl-and-otter.de>
 
 ## Hosting
 

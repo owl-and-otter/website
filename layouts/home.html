@@ -1,10 +1,11 @@
 {{ define "main" }}
   <section class="hero">
+    <p class="mark" role="img" aria-label="{{ i18n "markLabel" }}">🦉<span class="amp">&amp;</span>🦦</p>
     <p class="eyebrow">{{ site.Title }}</p>
     <h1>{{ .Params.headline }}</h1>
     <div class="lead">{{ .Content }}</div>
     {{ with site.Params.email }}
-      <p>Questions in the meantime? <a href="mailto:{{ . }}">{{ . }}</a></p>
+      <p>{{ i18n "questions" }} <a href="mailto:{{ . }}">{{ . }}</a></p>
     {{ end }}
   </section>
 {{ end }}
