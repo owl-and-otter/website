@@ -1,4 +1,4 @@
 ---
-headline: "Wir starten am 1. Januar 2027."
+headline: "We launch on January 1, 2027."
 ---
-Hier entsteht die Website der Owl & Otter Consulting GmbH. Ab dem 1. Januar 2027 sind wir für Sie da.
+This is the future home of Owl & Otter Consulting GmbH. We will be open for business from January 1, 2027.

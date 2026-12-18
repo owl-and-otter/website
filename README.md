@@ -1,51 +1,38 @@
 # Owl & Otter Consulting GmbH – Website
 
-Statische Website, gebaut mit [Hugo](https://gohugo.io) und über GitHub Pages ausgeliefert.
-Die Hugo-Version ist über [devbox](https://www.jetify.com/devbox) in `devbox.json` festgelegt
-und gilt lokal wie im Deploy-Workflow.
+Static website built with [Hugo](https://gohugo.io) and served via GitHub Pages at
+<https://owl-and-otter.de>. The Hugo version is pinned with [devbox](https://www.jetify.com/devbox)
+in `devbox.json` and is used both locally and in the deploy workflow.
 
-## Lokal entwickeln
+## Local development
 
 ```sh
 devbox run dev     # http://localhost:1313
-devbox run build   # Ausgabe in public/
+devbox run build   # output in public/
 ```
 
-Hugo aktualisieren: `devbox add hugo@<version>`. Danach `devbox.json` und `devbox.lock` committen.
+To upgrade Hugo: `devbox add hugo@<version>`, then commit `devbox.json` and `devbox.lock`.
 
-## Struktur
+## Structure
 
-- `content/`: Seiteninhalte als Markdown (`_index.md` = Startseite)
-- `layouts/`: Templates (`baseof.html`, `home.html`, `page.html`)
-- `assets/css/main.css`: Stylesheet
-- `static/`: wird unverändert ausgeliefert (`CNAME`, Favicon)
+- `content/`: page content as Markdown (`_index.md` is the home page)
+- `layouts/`: templates (`baseof.html`, `home.html`, `page.html`)
+- `assets/css/main.css`: stylesheet
+- `static/`: copied to the site as-is (`CNAME`, favicon)
 
 ## Deployment
 
-Jeder Push auf `main` baut die Seite über `.github/workflows/deploy.yml` und veröffentlicht sie.
-Einmalig in den Repo-Einstellungen: **Settings → Pages → Source: GitHub Actions**.
+Every push to `main` builds and publishes the site via `.github/workflows/deploy.yml`.
+One-time setup in the repository settings: **Settings → Pages → Source: GitHub Actions**.
 
 ## Domain
 
-Die Website läuft unter `owl-and-otter.de`. Die Domain steht an zwei Stellen, die übereinstimmen müssen:
+The domain appears in two places, which must match:
 
 - `static/CNAME`
 - `baseURL` in `hugo.toml`
 
-DNS-Einträge beim Domain-Anbieter:
+## Open items
 
-| Name  | Typ   | Wert |
-|-------|-------|------|
-| `@`   | A     | `185.199.108.153`, `185.199.109.153`, `185.199.110.153`, `185.199.111.153` |
-| `@`   | AAAA  | `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153`, `2606:50c0:8003::153` |
-| `www` | CNAME | `owl-and-otter.github.io` |
-
-GitHub leitet `www.owl-and-otter.de` dann automatisch auf `owl-and-otter.de` um.
-Danach unter Settings → Pages „Enforce HTTPS“ aktivieren. Empfohlen: die Domain in den
-Organisations-Einstellungen unter „Verified domains“ verifizieren, damit sie niemand anderes
-auf GitHub Pages beanspruchen kann.
-
-## Offene Punkte
-
-- Platzhalter (hervorgehoben) in Impressum und Datenschutz ersetzen, Kontakt-E-Mail in `hugo.toml`
-- Datenschutzerklärung rechtlich prüfen lassen
+- Replace the highlighted placeholders in the imprint and privacy policy, and the contact email in `hugo.toml`
+- Have the privacy policy reviewed by a legal professional

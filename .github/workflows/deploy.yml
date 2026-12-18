@@ -20,7 +20,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      # Installiert die in devbox.json/devbox.lock festgelegte Hugo-Version.
+      # Installs the Hugo version pinned in devbox.json/devbox.lock.
       - uses: jetify-com/devbox-install-action@v0.16.0
         with:
           enable-cache: true
